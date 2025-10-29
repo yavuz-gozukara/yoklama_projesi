@@ -1,0 +1,17 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-SocketIO
+Werkzeug
+python-dotenv
+gunicorn
+eventlet
+python-engineio
+python-socketio
+pandas
+openpyxl
+qrcode
+matplotlib
+numpy
+dnspython===2.2.1
+psycopg2

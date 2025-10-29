@@ -66,7 +66,7 @@ def register():
             flash('Şifreler uyuşmuyor.', 'danger')
             return render_template('register.html')
 
-        hashed_password = generate_password_hash(password)
+        hashed_password = generate_password_hash(password, method='scrypt', salt_length=16)
 
         if user_type == 'academician':
             existing_user = User.query.filter_by(Email=email).first()
@@ -217,7 +217,7 @@ def reset_password(token):
 
         user = User.query.get(reset_token.user_id)
         if user:
-            user.SifreHash = generate_password_hash(new_password)
+            user.SifreHash = generate_password_hash(new_password, method='scrypt', salt_length=16)
             db.session.delete(reset_token) # Tokenı kullanıldıktan sonra sil
             db.session.commit()
             flash('Şifreniz başarıyla sıfırlandı. Şimdi giriş yapabilirsiniz.', 'success')
