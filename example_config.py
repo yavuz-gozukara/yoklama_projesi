@@ -1,8 +1,8 @@
 import os
 
 class Config:
-    SECRET_KEY = 'sizin_gizli_anahtarınız_buraya_gelecek'
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///site.db'
+    SECRET_KEY = '' # python -c 'import secrets; print(secrets.token_hex())'
+    SQLALCHEMY_DATABASE_URI = 'postgresql+psycopg2://username:password@localhost:port/dbname'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_FOLDER = 'uploads'
     ALLOWED_EXTENSIONS = {'csv', 'xlsx', 'xls'}

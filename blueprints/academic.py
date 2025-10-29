@@ -215,7 +215,7 @@ def upload_students_to_course(course_id):
                             Isim=student_ad,
                             Soyisim=student_soyad,
                             Email=None,
-                            SifreHash=generate_password_hash(os.urandom(16).hex()),
+                            SifreHash=generate_password_hash(os.urandom(16).hex(), method='scrypt', salt_length=16),
                             UserType='student',
                             is_active_user=False
                         )
